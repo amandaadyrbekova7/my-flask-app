@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="landing-shell">
+    <div class="landing-card intro-card">
+        <div class="logo-badge">🌲</div>
+        <div class="brand">EcoTrack</div>
+
+        <h1>Следи за своим влиянием<br>на природу</h1>
+        <p class="lead">
+            Простое приложение, которое помогает понять
+            и снизить свой экологический след
+        </p>
+
+        <div class="feature-list">
+            <div class="feature-item"><span>👣</span>Отслеживай свой экослед каждый день</div>
+            <div class="feature-item"><span>🍃</span>Получай советы по экологии</div>
+            <div class="feature-item"><span>⚡</span>Снижая потребление энергии</div>
+            <div class="feature-item"><span>💨</span>Вноси вклад в чистоту воздуха</div>
+        </div>
+
+        <!-- 👉 ВАЖНО: теперь ведет на регистрацию -->
+        <a href="{{ url_for('register') }}" class="btn btn-primary btn-wide">
+            Начать бесплатно <span>→</span>
+        </a>
+
+        <!-- 👉 ВАЖНО: теперь ведет на login -->
+        <div class="login-hint">
+            Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a>
+        </div>
+    </div>
+
+    <div class="footer-note">♻️ Вместе делаем мир чище</div>
+</div>
+{% endblock %}

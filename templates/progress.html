@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="mobile-shell narrow">
+    <div class="page-head no-back">
+        <div>
+            <h1 class="mini-title">🏆 Прогресс</h1>
+            <p class="page-subtitle left">Твои достижения и прогресс</p>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-box"><div class="big">{{ action_count }}</div><small>Действий</small></div>
+        <div class="stat-box"><div class="big">{{ achievements }}</div><small>Ачивок</small></div>
+    </div>
+
+    <div class="section-title">ДОСТИЖЕНИЯ</div>
+    <div class="badge-grid">
+        {% for title, subtitle, unlocked in badges %}
+        <div class="badge-card {% if unlocked %}unlocked{% endif %}">
+            <div class="badge-icon">{% if loop.index == 1 %}⭐{% elif loop.index == 2 %}💧{% elif loop.index == 3 %}👣{% elif loop.index == 4 %}🍃{% elif loop.index == 5 %}🛍️{% elif loop.index == 6 %}⚡{% elif loop.index == 7 %}🎯{% else %}🏆{% endif %}</div>
+            <div class="badge-title">{{ title }}</div>
+            <div class="badge-sub">{{ subtitle }}</div>
+            {% if unlocked %}<div class="badge-check">✓</div>{% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+    {% include 'partials/nav.html' %}
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block body %}
+<form method="post" class="mobile-shell narrow">
+    <div class="page-head">
+        <a href="{{ url_for('add_action_menu') }}" class="back-link">←</a>
+        <div>
+            <h1 class="mini-title">{{ page.title }}</h1>
+            <p class="page-subtitle left">Выбери вариант</p>
+        </div>
+    </div>
+
+    <div class="stack">
+        {% for value, label in page.options %}
+        <label class="option-card category-option">
+            <input type="radio" name="selected" value="{{ value }}" required>
+            <div class="icon-box pale">
+                {% if category == 'transport' %}👣{% elif category == 'food' %}🍃{% elif category == 'shopping' %}🧺{% else %}⚡{% endif %}
+            </div>
+            <div class="option-copy">
+                <div class="option-title">{{ label }}</div>
+            </div>
+        </label>
+        {% endfor %}
+    </div>
+
+    <button class="btn btn-primary top-gap">Записать</button>
+    {% include 'partials/nav.html' %}
+</form>
+{% endblock %}

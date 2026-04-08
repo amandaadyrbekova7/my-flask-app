@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="mobile-shell narrow">
+    <div class="page-head">
+        <a href="{{ url_for('dashboard') }}" class="back-link">←</a>
+        <div>
+            <h1 class="mini-title">Добавить действие</h1>
+            <p class="page-subtitle left">Что ты делал сегодня?</p>
+        </div>
+    </div>
+
+    <div class="stack card-menu">
+        <a href="{{ url_for('add_action', category='transport') }}" class="category-row">
+            <div class="icon green">👣</div>
+            <div>
+                <b>Транспорт</b>
+                <small>4 варианта</small>
+            </div>
+        </a>
+
+        <a href="{{ url_for('add_action', category='food') }}" class="category-row">
+            <div class="icon lime">🍽️</div>
+            <div>
+                <b>Питание</b>
+                <small>3 варианта</small>
+            </div>
+        </a>
+
+        <a href="{{ url_for('add_action', category='shopping') }}" class="category-row">
+            <div class="icon cyan">🛍️</div>
+            <div>
+                <b>Покупки</b>
+                <small>3 варианта</small>
+            </div>
+        </a>
+
+        <a href="{{ url_for('add_action', category='energy') }}" class="category-row">
+            <div class="icon orange">⚡</div>
+            <div>
+                <b>Энергия</b>
+                <small>3 варианта</small>
+            </div>
+        </a>
+
+        <a href="{{ url_for('add_action', category='water') }}" class="category-row">
+            <div class="icon cyan">💧</div>
+            <div>
+                <b>Вода</b>
+                <small>3 варианта</small>
+            </div>
+        </a>
+
+        <a href="{{ url_for('add_action', category='trash') }}" class="category-row">
+            <div class="icon lime">♻️</div>
+            <div>
+                <b>Мусор</b>
+                <small>3 варианта</small>
+            </div>
+        </a>
+
+        <a href="{{ url_for('add_action', category='plastic') }}" class="category-row">
+            <div class="icon orange">🧴</div>
+            <div>
+                <b>Пластик</b>
+                <small>3 варианта</small>
+            </div>
+        </a>
+    </div>
+
+    {% include 'partials/nav.html' %}
+</div>
+{% endblock %}

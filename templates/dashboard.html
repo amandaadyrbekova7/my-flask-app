@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="mobile-shell">
+    <div class="topbar">
+        <div class="app-name">🌲 EcoTrack</div>
+        <div class="user-box"><span>Привет,</span><strong>{{ session.get('user_name', 'Amanda') }}</strong></div>
+    </div>
+
+    <div class="score-ring {{ tone }} small-ring pop-in">
+        <div class="score-inner">
+            <div class="score-num score-animate">{{ score }}</div>
+            <div class="score-small">из 100</div>
+        </div>
+    </div>
+
+    <div class="value-moment-box">
+        <div class="score-desc">
+            {% if score >= 70 %}
+                Отлично! Ты помогаешь экологии 🌱
+            {% elif score >= 40 %}
+                Неплохо, но можно лучше ⚠️
+            {% else %}
+                Есть куда расти ❌
+            {% endif %}
+        </div>
+
+        <div class="impact-text">
+            Сегодня ты
+            {% if score >= 70 %}
+                уменьшил экологический след
+            {% else %}
+                увеличил нагрузку на экологию
+            {% endif %}
+        </div>
+
+        <div class="impact-small">
+            Влияние: {{ 100 - score }}%
+        </div>
+
+        <div class="compare-box">
+            {% if score >= 70 %}
+                Ты экологичнее, чем большинство пользователей 🌍
+            {% elif score >= 40 %}
+                Ты на среднем уровне, но можешь лучше
+            {% else %}
+                Твой след выше, чем у среднего пользователя
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="pill pill-{{ tone }}">
+        {% if delta > 0 %}
+            ↗ +{{ delta }} за неделю
+        {% elif delta < 0 %}
+            ↘ {{ delta }} за неделю
+        {% else %}
+            без изменений
+        {% endif %}
+    </div>
+
+    <h3 class="section-title center">ДОБАВИТЬ ДЕЙСТВИЕ</h3>
+    <div class="quick-grid">
+        <a href="{{ url_for('add_action', category='transport') }}" class="quick-card green"><span>👣</span><small>Транспорт</small></a>
+        <a href="{{ url_for('add_action', category='food') }}" class="quick-card lime"><span>🍽️</span><small>Питание</small></a>
+        <a href="{{ url_for('add_action', category='shopping') }}" class="quick-card cyan"><span>🛍️</span><small>Покупки</small></a>
+        <a href="{{ url_for('add_action', category='energy') }}" class="quick-card orange"><span>⚡</span><small>Энергия</small></a>
+    </div>
+
+    <div class="panel">
+        <div class="panel-title">НЕДЕЛЯ</div>
+        <div class="week-chart">
+            {% for item in weekly_chart %}
+            <div class="bar-wrap">
+                <div
+                    class="bar {% if item.is_today %}today-bar{% else %}{{ tone }}{% endif %}"
+                    style="height: {{ (item.value * 1.8)|int if item.value > 0 else 12 }}px;"
+                ></div>
+                <span>{{ item.name }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="section-title">РЕКОМЕНДАЦИИ</div>
+    <div class="stack">
+        {% for item in recs %}
+        <div class="rec-card">
+            <div class="rec-icon">{{ item.icon }}</div>
+            <div class="rec-text">{{ item.text }}</div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% include 'partials/nav.html' %}
+</div>
+{% endblock %}

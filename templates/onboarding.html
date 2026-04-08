@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block body %}
+<form method="post" class="page-shell form-page">
+    <div class="progress-row">
+        {% for i in range(1, total_steps + 1) %}
+            <div class="progress-segment {% if i <= step %}active{% endif %}"></div>
+        {% endfor %}
+    </div>
+
+    <h1 class="page-title">{{ question.title }}</h1>
+    <p class="page-subtitle">{{ question.subtitle }}</p>
+
+    <div class="stack options-stack wide">
+        {% for value, label, icon in question.options %}
+        <label class="option-card large {% if selected == value %}selected{% endif %}">
+            <input type="radio" name="selected" value="{{ value }}" {% if selected == value %}checked{% endif %}>
+            <div class="icon-box">{{ icon }}</div>
+            <div class="option-copy">
+                <div class="option-title">{{ label }}</div>
+            </div>
+        </label>
+        {% endfor %}
+    </div>
+
+    <button class="btn btn-fixed">
+        {{ 'Узнать результат' if step == total_steps else 'Далее' }}
+        <span>→</span>
+    </button>
+</form>
+{% endblock %}

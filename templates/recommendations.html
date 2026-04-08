@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="mobile-shell narrow">
+    <div class="page-head no-back">
+        <div>
+            <h1 class="mini-title">💡 Рекомендации</h1>
+            <p class="page-subtitle left">Простые шаги для улучшения</p>
+        </div>
+    </div>
+
+    <div class="section-title green-text">✣ ДЛЯ ТЕБЯ</div>
+    <div class="stack">
+        {% for item in recs[:4] %}
+        <div class="rec-card tall">
+            <div class="rec-icon">{{ item.icon }}</div>
+            <div class="rec-text">{{ item.text }}</div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="section-title green-text">ЕЖЕДНЕВНЫЕ ПРИВЫЧКИ</div>
+    <div class="stack">
+        {% for item in recs[1:] %}
+        <div class="rec-card tall">
+            <div class="rec-icon">{{ item.icon }}</div>
+            <div class="rec-text">{{ item.text }}</div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% include 'partials/nav.html' %}
+</div>
+{% endblock %}

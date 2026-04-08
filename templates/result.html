@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="center-shell">
+    <div class="score-ring {{ tone }}">
+        <div class="score-inner">
+            <div class="score-num">{{ score }}</div>
+            <div class="score-small">из 100</div>
+            <div class="score-label">{{ label }}</div>
+        </div>
+    </div>
+
+    <h1 class="center-title">Твой экослед</h1>
+    <div class="pill pill-{{ tone }}">{{ note }}</div>
+
+    <div class="tips-card compact">
+        <div class="tips-title">Что можно улучшить:</div>
+        {% for tip in initial_recs %}
+        <div class="tip-line">🍃 {{ tip }}</div>
+        {% endfor %}
+    </div>
+
+    <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-mid">Начать отслеживать <span>→</span></a>
+</div>
+{% endblock %}
